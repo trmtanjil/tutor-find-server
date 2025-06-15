@@ -33,6 +33,12 @@ async function run() {
         res.send(tutors)
     })
 
+       // server data add 
+    app.post('/tutor',async(req,res)=>{
+         const newtutor = req.body
+         const result = await tutorCollection.insertOne(newtutor);
+         res.send(result)
+        })
 
 
 
