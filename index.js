@@ -40,6 +40,17 @@ app.get('/tutor/count', async (req, res) => {
 });
 
 
+ //get language varifid 
+app.get('/tutor/bylanguage',async(req,res)=>{
+  const language = req.query.language;
+  if(!language){
+    return res.send([])
+  }
+  const result = await tutorCollection.find({language}).toArray()
+  res.send(result) 
+})
+
+
        // server data add 
     app.post('/tutor',async(req,res)=>{
          const newtutor = req.body
