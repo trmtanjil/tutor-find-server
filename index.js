@@ -33,6 +33,13 @@ async function run() {
         res.send(tutors)
     })
 
+    //tutor count 
+app.get('/tutor/count', async (req, res) => {
+  const count = await tutorCollection.estimatedDocumentCount(); 
+  res.send({ count });
+});
+
+
        // server data add 
     app.post('/tutor',async(req,res)=>{
          const newtutor = req.body
