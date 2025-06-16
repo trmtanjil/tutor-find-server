@@ -67,7 +67,26 @@ app.get('/mytutor/:email',async(req,res)=>{
   const result = await tutorCollection.find(filter).toArray()
   res.send(result)
 })
+  //get all orders by customer email
+  app.get('/my-boked/:email',async(req,res)=>{
+    const email = req.params.email;
+    const filter = {customarEmail: email}
+    const allboked = await bokedCollection.find(filter).toArray();
 
+    for(const boked of allboked){
+      const bodedId = boked.tutorId
+      const fulltutorData = await tutorCollection.findOne({
+        _id: new ObjectId(bodedId),
+      })
+      boked.image = fulltutorData.image;
+      boked.price = fulltutorData.price;
+      boked.language = fulltutorData.language
+      boked.likedBy = fulltutorData.likedBy
+      boked.username = fulltutorData.username
+    }
+
+    res.send(allboked)
+  })
 
 
 //handle boked language course 
