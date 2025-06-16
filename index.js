@@ -59,6 +59,13 @@ app.get('/tutor/:id', async (req, res) => {
   const result = await tutorCollection.findOne(query);
   res.send(result);
 }); 
+//get email base tutor 
+app.get('/mytutor/:email',async(req,res)=>{
+  const email = req.params.email
+  const filter = {email}
+  const result = await tutorCollection.find(filter).toArray()
+  res.send(result)
+})
 
        // server data add 
     app.post('/tutor',async(req,res)=>{
