@@ -26,6 +26,7 @@ async function run() {
   try {
     const database = client.db('tutorHub')
     const tutorCollection = database.collection('tutor')
+    const bokedCollection = database.collection('order')
     // Connect the client to the server	(optional starting in v4.7)
 
     app.get('/tutor', async(req,res)=>{
@@ -66,6 +67,18 @@ app.get('/mytutor/:email',async(req,res)=>{
   const result = await tutorCollection.find(filter).toArray()
   res.send(result)
 })
+
+
+
+//handle boked language course 
+app.post('/place-boked/:tutorId', async(req,res)=>{
+  const id = req.params.tutorId;
+  const bokedData = req.body
+  const result = await bokedCollection.insertOne(bokedData)
+  res.status(201).send(result)
+})
+ 
+
 
        // server data add 
     app.post('/tutor',async(req,res)=>{
