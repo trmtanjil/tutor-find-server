@@ -2,7 +2,7 @@ const express = require('express')
 const app = express()
 const cors = require('cors')
 require('dotenv').config()
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port =process.env.PORT || 5000;
 
 app.use(cors())
@@ -39,17 +39,26 @@ app.get('/tutor/count', async (req, res) => {
   res.send({ count });
 });
 
-
  //get language varifid 
-app.get('/tutor/bylanguage',async(req,res)=>{
+app.get('/tutor/bylanguage',async(req,res)=>{ 
   const language = req.query.language;
   if(!language){
     return res.send([])
   }
-  const result = await tutorCollection.find({language}).toArray()
+  const result = await tutorCollection.find({
+    language: { $regex: new RegExp(language, 'i') } 
+  }).toArray();
   res.send(result) 
 })
 
+
+//get single tutor
+app.get('/tutor/:id', async (req, res) => {
+  const id = req.params.id;
+  const query = { _id: new ObjectId(id) };
+  const result = await tutorCollection.findOne(query);
+  res.send(result);
+}); 
 
        // server data add 
     app.post('/tutor',async(req,res)=>{
