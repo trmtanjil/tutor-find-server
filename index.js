@@ -30,7 +30,20 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
 
    app.get('/tutor', async (req, res) => {
- 
+  const { search } = req.query;
+
+  let query = {};
+
+  if (search) {
+    query = {
+      $or: [
+        
+        { description: { $regex: search, $options: "i" } },
+        { price: { $regex: search, $options: "i" } },
+        { language: { $regex: search, $options: "i" } }
+      ]
+    };
+  }
 
   const tutors = await tutorCollection.find(query).toArray();
   res.send(tutors);
