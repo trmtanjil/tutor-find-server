@@ -83,10 +83,54 @@ app.get('/mytutor/:email',async(req,res)=>{
       boked.language = fulltutorData.language
       boked.likedBy = fulltutorData.likedBy
       boked.username = fulltutorData.username
+      boked.email = fulltutorData.email
     }
-
     res.send(allboked)
   })
+
+  //handle reveiw togle
+  app.patch('/like/:tutorId', async(req,res)=>{
+    const id = req.params.tutorId;
+    const email = req.body.email;
+    const filter = {_id: new ObjectId(id)}
+    const tutor = await tutorCollection.findOne(filter)
+
+    const alreadyliked = tutor?.likedBy.includes(email)
+    console.log('ager ',alreadyliked);
+    const updatedoc = alreadyliked
+    ?{
+      $pull:{
+        likedBy:email
+      },
+    }
+    :{
+      $addToSet:{
+        likedBy:email
+      },
+    }
+    await tutorCollection.updateOne(filter, updatedoc)
+    res.send({liked: !alreadyliked})
+    console.log('porer',!alreadyliked);
+  })
+
+      //data update
+
+      app.put('/tutor/:id',async(req,res)=>{
+        const {id} =req.params;
+        const { price, description, image, language } = req.body;
+        const query ={_id: new ObjectId(id)};
+
+        const updateData={
+          $set:{
+            description,
+            price,
+            image,
+            language
+          }
+        }
+        const result =await tutorCollection.updateOne(query ,updateData)
+        res.send(result)
+      })
 
 
 //handle boked language course 
@@ -97,6 +141,8 @@ app.post('/place-boked/:tutorId', async(req,res)=>{
   res.status(201).send(result)
 })
  
+//handle like count 
+
 
 
        // server data add 
