@@ -27,6 +27,8 @@ async function run() {
     const database = client.db('tutorHub')
     const tutorCollection = database.collection('tutor')
     const bokedCollection = database.collection('order')
+    const loggedInCollection = database.collection('loggedInUsers');
+
     // Connect the client to the server	(optional starting in v4.7)
 
    app.get('/tutor', async (req, res) => {
@@ -179,7 +181,49 @@ app.post('/place-boked/:tutorId', async(req,res)=>{
   res.status(201).send(result)
 })
  
-//handle like count 
+//all user count 
+app.post('/loggedInUsers', async (req, res) => {
+  const { email, displayName, photoURL } = req.body;
+
+  if (!email) {
+    return res.status(400).send({ error: 'Email is required' });
+  }
+
+  const alreadyLogged = await loggedInCollection.findOne({ email });
+
+  if (!alreadyLogged) {
+    await loggedInCollection.insertOne({
+      email,
+      displayName,
+      photoURL,
+      loginTime: new Date()
+    });
+  }
+
+  res.send({ message: 'User login saved' });
+});
+
+app.get('/loggedInUsers/count', async (req, res) => {
+  const count = await loggedInCollection.countDocuments();
+  res.send({ count });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
