@@ -29,10 +29,13 @@ async function run() {
     const bokedCollection = database.collection('order')
     // Connect the client to the server	(optional starting in v4.7)
 
-    app.get('/tutor', async(req,res)=>{
-        const tutors = await tutorCollection.find().toArray();
-        res.send(tutors)
-    })
+   app.get('/tutor', async (req, res) => {
+ 
+
+  const tutors = await tutorCollection.find(query).toArray();
+  res.send(tutors);
+});
+
 
     //tutor count 
 app.get('/tutor/count', async (req, res) => {
@@ -41,16 +44,29 @@ app.get('/tutor/count', async (req, res) => {
 });
 
  //get language varifid 
-app.get('/tutor/bylanguage',async(req,res)=>{ 
-  const language = req.query.language;
-  if(!language){
-    return res.send([])
+ app.get('/tutor/bylanguage', async (req, res) => {
+  const { language, search } = req.query;
+
+  if (!language) {
+    return res.send([]);
   }
-  const result = await tutorCollection.find({
-    language: { $regex: new RegExp(language, 'i') } 
-  }).toArray();
-  res.send(result) 
-})
+
+  const query = {
+    language: { $regex: new RegExp(language, 'i') }
+  };
+
+  if (search) {
+    query.$or = [
+      { language: { $regex: search, $options: "i" } },
+      { description: { $regex: search, $options: "i" } },
+      { price: { $regex: search, $options: "i" } }
+    ];
+  }
+
+  const result = await tutorCollection.find(query).toArray();
+  res.send(result);
+});
+
 
 
 //get single tutor
