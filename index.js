@@ -132,6 +132,15 @@ app.get('/mytutor/:email',async(req,res)=>{
         res.send(result)
       })
 
+         //server handle delete 
+         app.delete('/tutor/:id', async(req,res)=>{
+          const id =req.params.id;
+          const query = {_id: new ObjectId(id)}
+          const result = await tutorCollection.deleteOne(query)
+          res.send(result)
+
+        })
+
 
 //handle boked language course 
 app.post('/place-boked/:tutorId', async(req,res)=>{
