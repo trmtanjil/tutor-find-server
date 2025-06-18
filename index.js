@@ -3,10 +3,10 @@ const app = express()
 const cors = require('cors')
 require('dotenv').config()
 
-
 const admin = require("firebase-admin");
-const serviceAccount = require("./packagefirebase-key.json");
 
+const decoded = Buffer.from(process.env.FB_SERVICE_KEY, 'base64').toString('utf8')
+const serviceAccount = JSON.parse(decoded);
 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port =process.env.PORT || 5000;
