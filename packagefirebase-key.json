@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "tutorhub-277c1",
+  "private_key_id": "eb02c4499b3523be61096c92cf4a5c44693451fa",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCIssDEtslhs7EZ\n9sgaEUpMQAuAPKqJR2TyJu8IJ8oOVIsogoJNtmQaUsyIugNNdgs3XEOLMmfKN6/R\n1Bu348Ol7RRM081XzBDHXHR2UEDABqLqrZCERR9fGfS7k/J7Z+OifD7YimeaPej9\noj5ukbMFgP2SqPndMy2sLhxM2UnnsQyn60kLa1URSK74fFpxD5dhMKNbAIJ5HQIg\njuQnEbLfNiOlo8BOCpNRNQAa5eYEzi0C3cFQx42pLzBHyBOzC2vFyw9Fepd4FY3/\nBSOOqbqNV1rUfxw+HSBs2Hhk0QO6NKtP/6n7ysWqHlnplUNOA/TM1bRRjClRP9em\nI2l8aVCRAgMBAAECggEAATrokKybadFp49Osb82dh0uhPt1s5HDbx/ERQBfJkfDx\nUqNABG6CfpklpYpU+sa36Z7fLbq9o9x17NO1jyVRzqWwQ9O5GpPnx799fc4RkxjM\nMQPwU7xigKLVaLW3XiRscDshfqXaMlFhzhx+ZtTRUVicj4wNOZAbFlxQ3WEsMNVL\n64+y0EYZ9L4ZDv7mJJeU0p02feKLd9mSPAnW9s0746gaOfOexRz326ha5OeIKsws\nr/5Gwca5YMVaRWhCZeTUlsKSUbUbukhiWASP+rEYLjByErRBH/4pkTMCz9rEXpeA\nSqZa+TFp9b0MBIvjXZ4LBwEguLxOUQUCMfslxBfxAQKBgQC+gNWlvIlA0zEF2tKf\nX53SYQJAV0Hqs2YwXvk79gmsVRIkikBDyhvEotAKwC80RE1w2bh3GVDY8q9fMklX\noXb9EZM4AC2hjTQ7g+QolnHHsYbDp3jvBzicSyvTAixc/fLWrLdc3ZeFH6u2RUWq\n1SH1pBdsFNScaFm5SNWrclDYwQKBgQC3skPQP2bO9zSBP4ozGIJo/7tPHOfJMeRc\ngaI+iiY4Sh34WvCTT9kdoSu+33dlUane7EgEMrJvC3qysaSVlfv38XZsQcA81Cac\npJ/Xlw+GpiakWbNzGlXk4ifrqA/hgZqK4wdaOlsfDOL0jsGUkCVTPfIqWETuHIWo\nu5FaGIwb0QKBgCZX+ii0zQ9+MqTSCYjIjxSUMAbRSVQ7LbtYsmOuPv4v1UoDhbHf\nUT1/4832JsonYUrwl59pOgugtUm87mQz/KYtTmt8JbMZn8TG5DqDJX2jLtPctout\n8WgL/VMoYdOJzcIF25ZWh7PkzwQN51reMUqm74vymWSt4DlZ/p/Wj41BAoGAC7xk\n3roePFzIyvUfRDJtqn2kHuLO4CjC2TIjBnHXDUOW9JYCxraUPXNdkx09yIhWHPrl\ngvcmNTf7h80XocLqTSXtFe+Bc6FuMhXGbISnJkgZMejVMSZelHfqawDauuKH2BW3\nE4mk5q/xFATG01H+QHo1rYTkKn5B/8yz9ZiZ4vECgYAzCaMpwtG4LzmT1cqBsOxc\nyHvGWSFOlI7K4NpS5U5oYfCvbUMJA+ULECppb/EypXoqaMnDwurke1+6rpxqQgUB\n/F5Ap4+TLCz43PLRrtMs4iOJ2yMCBWOqEA72e9BQy/GbtcrAU3MOKnAJwFgM3kvj\nzVZZs9vAuyJAON0oho+j0Q==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@tutorhub-277c1.iam.gserviceaccount.com",
+  "client_id": "111936481962808521849",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40tutorhub-277c1.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

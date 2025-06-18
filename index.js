@@ -2,6 +2,12 @@ const express = require('express')
 const app = express()
 const cors = require('cors')
 require('dotenv').config()
+
+
+const admin = require("firebase-admin");
+const serviceAccount = require("./packagefirebase-key.json");
+
+
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port =process.env.PORT || 5000;
 
@@ -21,6 +27,36 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   }
 });
+
+
+
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
+
+const varifyfirebasetoken = async(req,res , next)=>{
+  const authHeader = req.headers?.authorization;
+
+  if(!authHeader || !authHeader.startsWith('Bearer ')){
+    return res.status(401).send({message: 'unauthorized access'})
+  }
+  
+  const token = authHeader.split(' ')[1];
+
+  try{
+    const decoded = await admin.auth().verifyIdToken(token);
+    console.log('decoded token ', decoded);
+    req.decoded = decoded
+    next();
+  }
+  catch(error){
+    return res.status(401).send({message: 'unauthorized access'})
+  }
+
+
+ 
+}
 
 async function run() {
   try {
@@ -99,25 +135,52 @@ app.get('/mytutor/:email',async(req,res)=>{
   res.send(result)
 })
   //get all orders by customer email
-  app.get('/my-boked/:email',async(req,res)=>{
+  app.get('/my-boked/:email',varifyfirebasetoken, async (req, res) => {
     const email = req.params.email;
-    const filter = {customarEmail: email}
-    const allboked = await bokedCollection.find(filter).toArray();
 
-    for(const boked of allboked){
-      const bodedId = boked.tutorId
-      const fulltutorData = await tutorCollection.findOne({
-        _id: new ObjectId(bodedId),
-      })
-      boked.image = fulltutorData.image;
-      boked.price = fulltutorData.price;
-      boked.language = fulltutorData.language
-      boked.likedBy = fulltutorData.likedBy
-      boked.username = fulltutorData.username
-      boked.email = fulltutorData.email
+    if(email !== req.decoded.email){
+      return res.status(403).message({message: 'forbidden access'})
     }
-    res.send(allboked)
-  })
+
+    const filter = { customarEmail: email };
+  
+    try {
+      const allboked = await bokedCollection.find(filter).toArray();
+  
+      for (const boked of allboked) {
+        const bodedId = boked.tutorId;
+  
+        //  Check if the ID is valid ObjectId
+        if (!ObjectId.isValid(bodedId)) {
+          console.log('Invalid ObjectId:', bodedId);
+          continue;
+        }
+  
+        const fulltutorData = await tutorCollection.findOne({
+          _id: new ObjectId(bodedId),
+        });
+  
+        // Check if tutor exists
+        if (!fulltutorData) {
+          // console.log('No tutor found with ID:', bodedId);
+          continue;
+        }
+  
+        //  Safely attach data
+        boked.image = fulltutorData.image;
+        boked.price = fulltutorData.price;
+        boked.language = fulltutorData.language;
+        boked.likedBy = fulltutorData.likedBy;
+        boked.username = fulltutorData.username;
+        boked.email = fulltutorData.email;
+      }
+  
+      res.send(allboked);
+    } catch (err) {
+      console.error('Error in /my-boked/:email route:', err.message);
+      res.status(500).send({ error: 'Internal Server Error' });
+    }
+  });
 
   //handle reveiw togle
   app.patch('/like/:tutorId', async(req,res)=>{
